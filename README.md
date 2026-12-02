@@ -1,457 +1,180 @@
-
 <div align="center">
 
 <img src="https://img.shields.io/badge/VERIFYFEED-0D33B3?style=for-the-badge&labelColor=000099" alt="VerifyFeed" />
 
 # VerifyFeed
 
-### Verify what you see. **Trust what you share.**
+### Verify what you see. Trust what you share.
 
-**AI-assisted content verification, built for a more informed internet.**
-
-Analyze images, videos, audio, and text for possible AI generation, manipulation, recycled content, and misleading claims — with explainable findings and a human fact-checking workflow.
+A browser extension and web platform that helps people check images, videos, audio and text for signs of AI generation, manipulation and misleading context, and send doubtful posts to human fact-checkers.
 
 <p>
-  <img src="https://img.shields.io/badge/Project-Thesis%20Prototype-1A66CC?style=flat-square" />
-  <img src="https://img.shields.io/badge/Platform-Browser%20Extension-2699E6?style=flat-square" />
-  <img src="https://img.shields.io/badge/Status-In%20Development-0D33B3?style=flat-square" />
-  <img src="https://img.shields.io/badge/Design-Blue%20%26%20Minimal-33CCFF?style=flat-square" />
+  <img src="https://img.shields.io/badge/Project-Thesis%20Prototype-1A66CC?style=flat-square" alt="Thesis prototype" />
+  <img src="https://img.shields.io/badge/Extension-Chrome%20MV3-2699E6?style=flat-square" alt="Chrome MV3 extension" />
+  <img src="https://img.shields.io/badge/API-FastAPI-0D33B3?style=flat-square" alt="FastAPI" />
 </p>
 
-[About](#-about-verifyfeed) •
-[Features](#-core-features) •
-[Architecture](#-system-architecture) •
-[Roadmap](#-development-roadmap)
+[About](#about) • [What's included](#whats-included) • [Run it locally](#run-it-locally) • [Troubleshooting](#troubleshooting)
 
 </div>
 
 ---
 
-## ✨ About VerifyFeed
+## About
 
-In an era where artificial intelligence can generate highly realistic images, videos, audio, and written content, distinguishing authentic information from manipulated or misleading material has become increasingly challenging.
+AI tools can now produce realistic photos, voices and text, and old photos are often reshared as breaking news. VerifyFeed puts a verification step where people scroll: right-click a picture, or open the extension popup, and get a report that explains what was checked and what was found.
 
-**VerifyFeed** is an AI-powered content verification platform designed to help users evaluate digital media directly from their browser.
+VerifyFeed is built around three ideas:
 
-Our mission is simple:
+- **Explain, don't just score.** Every result links to the evidence behind it: which detector ran, what it measured, and its known limits. When nothing evaluated applies, the report says "Not assessed" instead of inventing a number.
+- **Signals, not verdicts.** A high score means a detector found patterns it associates with generation or editing. It is not proof that content is fake, and the interface never presents it that way.
+- **People make the final call.** Any scan can be escalated to a Fact-Check Queue, where reviewers resolve it with a public rationale that appears in the original report.
 
-> **Make digital content verification accessible, understandable, and transparent for everyone.**
+VerifyFeed is an academic thesis prototype.
 
-VerifyFeed is designed to combine automated content analysis, source verification, and human fact-checking to support informed decisions.
+## What's included
 
-The platform is being developed as an academic thesis project.
-
----
-
-## 🚀 Core Features
-
-<table>
-<tr>
-<td width="50%">
-
-### 🔍 AI Content Analysis
-
-Analyze supported digital content for potential AI generation, manipulation, or misleading information.
-
-- Image Analysis
-- Video Analysis
-- Audio Analysis
-- Text Analysis
-
-</td>
-<td width="50%">
-
-### 📊 Detailed Verification Reports
-
-Understand why digital content may have been flagged.
-
-- Content Analysis
-- Confidence Indicators
-- Source Verification
-- Explainable Findings
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 🕒 Scan History
-
-Keep track of previous scans and revisit verification results.
-
-- Searchable Records
-- Content Type Filters
-- Previous Reports
-- Scan Timestamps
-
-</td>
-<td width="50%">
-
-### 🛡️ Human Fact-Checking
-
-Escalate questionable content for further investigation.
-
-- Pending Reviews
-- In-Review Cases
-- Resolved Cases
-- Reviewer Decisions
-
-</td>
-</tr>
-<tr>
-<td width="50%">
-
-### 📈 Admin Analytics
-
-Monitor platform performance and verification activity.
-
-- Scan Activity
-- Active Users
-- Content Distribution
-- Review Queue Analytics
-- System Health
-
-</td>
-<td width="50%">
-
-### 💳 Subscription Management
-
-Manage usage allowances and premium features.
-
-- Free Plan
-- Pro Plan
-- Team Plan
-- Scan Usage Tracking
-- Account Management
-
-</td>
-</tr>
-</table>
-
-> **Development note:** These describe the planned VerifyFeed product capabilities. Individual features should be considered in development until their implementations are verified.
-
----
-
-## 🎨 Design Philosophy
-
-VerifyFeed follows a **minimalist, premium, and futuristic design philosophy** inspired by modern technology platforms.
-
-The interface emphasizes:
-
-- Clean layouts and intuitive navigation
-- Blue-and-white visual identity
-- Accessible typography
-- Smooth microinteractions
-- Meaningful data visualization
-- Transparent verification results
-
-### Official Color Palette
-
-| Color | Hex | Usage |
-|---|---|---|
-| Electric Cyan | `#33CCFF` | Highlights |
-| Sky Blue | `#2699E6` | Interactive elements |
-| Royal Blue | `#1A66CC` | Charts and illustrations |
-| Deep Blue | `#0D33B3` | Primary components |
-| Midnight Blue | `#000099` | Dark accents |
-
-### Interface Previews
-
-**Landing Page**
-
-![VerifyFeed Landing Page](docs/landing-page.png)
-
-**Admin Analytics Dashboard**
-
-![VerifyFeed Admin Dashboard](docs/admin-dashboard.png)
-
-*The images above represent the intended UI/UX design. Metrics and analysis results shown in the concepts are illustrative.*
-
----
-
-## ⚙️ How VerifyFeed Works
-
-VerifyFeed is designed to make content verification simple and accessible.
-
-**Step 1 — Select Content**
-
-Choose an image, video, audio recording, or text to analyze.
-
-**Step 2 — Start Verification**
-
-Submit the content for analysis using the available verification methods.
-
-**Step 3 — Review Results**
-
-Examine analysis indicators, explanations, available source matches, and limitations.
-
-**Step 4 — Take Action**
-
-Save the report, review previous scans, or escalate uncertain cases for human fact-checking.
-
-### Verification Workflow
-
-```mermaid
-flowchart TD
-    A[Select Content] --> B[Submit Scan]
-    B --> C[Content Analysis]
-    C --> D[Verification Results]
-    D --> E[Detailed Report]
-    E --> F[Scan History]
-    E --> G{Needs Human Review?}
-    G -->|Yes| H[Fact-Check Queue]
-    H --> I[Human Reviewer]
-    I --> J[Case Resolution]
-    G -->|No| K[Interpret Findings]
-```
-
-**Important:** Automated detection results are indicators, not definitive proof that content is false or AI-generated.
-
----
-
-## 🏗️ System Architecture
-
-VerifyFeed is designed as a modular application with separate components for the website, browser extension, backend, analysis services, and administration.
-
-### Proposed Technology Stack
-
-| Layer | Technology |
+| Part | What it does |
 |---|---|
-| Browser Extension | WXT, React, TypeScript |
-| Extension Standard | Chrome Manifest V3 |
-| Website | Next.js, React |
-| UI Framework | Tailwind CSS, shadcn/ui |
-| Animations | Motion for React |
-| Charts | Recharts |
-| Backend | Python, FastAPI |
-| Database | PostgreSQL |
-| Background Processing | Redis, Celery |
-| AI Model Integration | PyTorch, Hugging Face |
-| Image Processing | OpenCV, Pillow |
-| Video Processing | FFmpeg, OpenCV |
-| Audio Processing | FFmpeg, librosa |
-| Testing | Vitest, Playwright, pytest |
+| **Browser extension** (WXT, React, Manifest V3) | Popup with Scan Image / Video / Audio / Text, right-click scanning, a side panel with results, and an inline warning on the post. |
+| **Website** (Next.js) | Landing page, pricing, and install guide. |
+| **Dashboard** (React, Vite) | Scan history, detailed reports, the Fact-Check Queue, subscriptions, an audit log, and an admin analytics area (`/admin`). |
+| **API** (Python, FastAPI) | Accounts and roles, scans, fact-check cases, plan limits, and admin analytics. Roles are enforced on the server. |
+| **Analysis service** (Python) | A demo engine that returns clearly labelled simulated results, plus real detectors (metadata and provenance checks, error-level analysis) that can be switched on. |
 
-The final implementation may use a subset of these technologies depending on validated system requirements.
+**Demo mode vs real analysis.** Out of the box, results come from a demo engine and are labelled **Simulated** everywhere. Simulated results are for trying the product and must not be cited as evidence. Billing is also a demonstration: prices are illustrative, and no payment details are ever collected.
 
-### Architecture Diagram
+## Run it locally
 
-```mermaid
-flowchart TB
-    A[VerifyFeed Website]
-    B[Browser Extension]
-    C[Admin Dashboard]
+All commands run from the `verifyfeed` folder.
 
-    A --> D[FastAPI Backend]
-    B --> D
-    C --> D
+### Prerequisites
 
-    D --> E[(PostgreSQL)]
-    D --> F[Processing Queue]
-    D --> G[File Storage]
+- [Node.js](https://nodejs.org/) 22 or newer (includes npm)
+- [Python](https://www.python.org/) 3.12 or newer
+- Google Chrome, for the extension
+- Optional: [FFmpeg](https://ffmpeg.org/) (video detectors in real mode) and Docker (full production-like stack)
 
-    F --> H[AI Analysis Services]
-    H --> E
+### 1. Install
+
+```bash
+cd verifyfeed
+npm install
+python -m venv .venv
 ```
 
----
+Then install the Python packages into that virtual environment:
 
-## 📂 Proposed Project Structure
-
-```text
-verifyfeed/
-│
-├── apps/
-│   ├── website/
-│   │   └── Marketing Website
-│   │
-│   ├── extension/
-│   │   └── Browser Extension
-│   │
-│   ├── dashboard/
-│   │   └── Admin Dashboard
-│   │
-│   └── api/
-│       └── Backend API
-│
-├── packages/
-│   ├── ui/
-│   ├── contracts/
-│   └── design-tokens/
-│
-├── services/
-│   └── analysis/
-│
-├── infrastructure/
-│
-├── tests/
-│
-└── README.md
+```powershell
+# Windows (PowerShell)
+.venv\Scripts\pip install -e "services/analysis[audio]" -e "apps/api[dev]"
 ```
 
-This represents the intended modular structure, not necessarily the repository's current directory layout.
+```bash
+# macOS / Linux
+.venv/bin/pip install -e "services/analysis[audio]" -e "apps/api[dev]"
+```
 
----
+### 2. Quickest start: the standalone demo (no backend)
 
-## 📊 Admin Analytics Dashboard
+```bash
+npm run demo
+```
 
-VerifyFeed includes a planned administrative workspace for monitoring operational activity and identifying issues requiring attention.
+This builds and serves two sites:
 
-### Dashboard Modules
-
-| Module | Description |
+| Site | Address |
 |---|---|
-| Overview | Platform KPIs and activity |
-| Scan Analytics | Verification trends and scan volume |
-| Fact-Check Analytics | Review workload and resolution metrics |
-| User Analytics | Account activity and adoption |
-| Subscription Analytics | Plan distribution and billing trends |
-| System Health | Processing failures and performance |
+| Website | http://localhost:3000 |
+| Dashboard | http://localhost:4173 |
 
-### Key Metrics
+Everything runs in the browser with sample data, so no database or API is needed.
 
-- Total Scans
-- Active Users
-- Pending Reviews
-- Scan Failure Rate
-- Content Type Distribution
-- Review Resolution Time
-- Subscription Activity
-- System Processing Status
+- **Switch roles** with **Demo identity** in the dashboard sidebar:
+  - **Riley Reviewer** works the Fact-Check Queue.
+  - **Sam Submitter** has Free-plan limits and can try the demo checkout.
+  - **Avery Admin** can open the analytics dashboard at http://localhost:4173/admin.
+- **Practise on a sample feed:** http://localhost:4173/demo-feed shows fictional posts with real, openly licensed photos.
 
-Charts are selected according to their purpose, including line charts for trends, bar charts for comparisons, and donut charts for appropriate distributions.
+Stop the demo with `Ctrl + C`.
 
----
+### 3. Load the browser extension
 
-## 🗺️ Development Roadmap
+```bash
+npm run build:extension
+```
 
-### Phase 1 — Foundation
-- [ ] Complete project architecture
-- [ ] Establish shared design system
-- [ ] Implement authentication
-- [ ] Configure database and API
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and choose `verifyfeed/apps/extension/.output/chrome-mv3`.
+3. Pin VerifyFeed to the toolbar.
+4. With the demo running, open http://localhost:4173/demo-feed.
+5. Right-click an image and choose **Verify this media with VerifyFeed**, or open the popup and pick **Scan Image**, **Video**, **Audio** or **Text**.
 
-### Phase 2 — Browser Extension
-- [ ] Build extension popup
-- [ ] Add image scanning workflow
-- [ ] Add video scanning workflow
-- [ ] Add audio scanning workflow
-- [ ] Add text scanning workflow
+After rebuilding, click **Reload** on the VerifyFeed card in `chrome://extensions`. For hot reload while developing, use `npm run dev:extension` instead.
 
-### Phase 3 — Verification
-- [ ] Implement demonstration analysis engine
-- [ ] Develop scan results interface
-- [ ] Create detailed reports
-- [ ] Add persistent scan history
-- [ ] Implement source evidence integration
+### 4. Connected mode: extension, dashboard and a real API
 
-### Phase 4 — Administration
-- [ ] Create fact-check queue
-- [ ] Implement reviewer workflow
-- [ ] Build admin analytics
-- [ ] Add user administration
-- [ ] Add system monitoring
+This runs the full system on your machine with a local SQLite database. Docker is not needed. Use three terminals:
 
-### Phase 5 — Subscriptions
-- [ ] Implement subscription plans
-- [ ] Add scan-credit management
-- [ ] Integrate sandbox checkout
-- [ ] Create account billing interface
+```bash
+# Terminal 1: create the database and demo accounts (one time)
+npm run db:migrate
+npm run db:seed-demo      # prints the admin, reviewer and submitter logins
 
-### Phase 6 — Testing and Deployment
-- [ ] Validate AI integration
-- [ ] Perform security testing
-- [ ] Run end-to-end tests
-- [ ] Optimize performance
-- [ ] Prepare deployment
+# Terminal 1: start the API
+npm run dev:api           # http://localhost:8000  (API docs at /docs)
 
-*Roadmap items remain unchecked until confirmed implemented.*
+# Terminal 2: start the dashboard
+npm run dev:dashboard     # http://localhost:5173
+```
 
----
+- **Dashboard:** sign in at http://localhost:5173 with one of the printed accounts.
+- **Extension:** open its **Settings**, choose **Connected**, click **Connect**, approve access to `localhost:8000`, and sign in. Scans from the extension and cases in the dashboard are now the same records.
+- **Real detectors:** results are simulated by default. To use real analysis, copy `.env.example` to `.env`, set `ANALYSIS_MODE=real`, and restart the API.
 
-## 💻 Getting Started
+### 5. Optional: the full stack with Docker
 
-VerifyFeed is currently in development. The complete installation process will be documented once the application structure and build scripts are finalized.
+This starts Postgres, Redis, MinIO and Celery workers, like a production setup:
 
-### Planned Prerequisites
+```bash
+cp .env.example .env      # then set SIGNING_SECRET, POSTGRES_PASSWORD and MINIO_ROOT_PASSWORD
+docker compose -f infrastructure/docker/docker-compose.yml --env-file .env up --build
+docker compose -f infrastructure/docker/docker-compose.yml exec api python -m verifyfeed_api.cli seed-demo
+```
 
-- Node.js LTS
-- npm
-- Python
-- PostgreSQL
-- Redis
-- Google Chrome
+| Service | Address |
+|---|---|
+| API | http://localhost:8000 |
+| Dashboard | http://localhost:8080 |
+| MinIO console | http://localhost:9001 |
 
-### Browser Extension Installation
+### Useful commands
 
-Once a working extension build is available:
+| Command | What it does |
+|---|---|
+| `npm run check` | Typecheck, lint, all unit tests, and production builds |
+| `npm test` | Unit tests (Vitest and pytest) |
+| `npm run test:e2e` | Browser tests with Playwright (run `npm run build:extension` first) |
+| `npm run dev:web` | Website dev server on http://localhost:3000 |
+| `npm run contracts:generate` | Regenerate the TypeScript API types after changing the API |
 
-1. Open Google Chrome.
-2. Navigate to `chrome://extensions`.
-3. Enable **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the generated extension build directory.
+## Troubleshooting
 
-The extension can then be tested locally.
+- **"Port already in use" when starting the demo.** Another copy is still running. Stop it with `Ctrl + C` in its terminal. If you've lost that terminal, find the process on Windows with `Get-NetTCPConnection -LocalPort 4173` and stop it with `Stop-Process -Id <PID>`.
+- **The dashboard shows old data or missing thumbnails.** Open **Settings** in the dashboard and click **Reset demo data** in the Demo identity card. The extension has the same button in its own Settings.
+- **The extension didn't pick up a change.** Rebuild it, then click **Reload** in `chrome://extensions`.
+- **`npm run dev:api` can't find Python packages.** Make sure step 1 installed them into `verifyfeed/.venv`. The npm scripts use that virtual environment automatically.
 
-Exact build commands will be provided after verification against the committed repository.
+## More documentation
 
----
+[`verifyfeed/README.md`](verifyfeed/README.md) covers the architecture, which detectors are real, the security and data-handling rules, plan limits, admin analytics definitions, and known limitations.
 
-## 🔐 Responsible AI and Privacy
+## License
 
-VerifyFeed aims to support responsible content verification.
-
-The system should follow these principles:
-
-**Transparency**
-
-Communicate how analysis results are generated and what their limitations are.
-
-**Human Oversight**
-
-Automated analysis should support, not replace, human judgment.
-
-**Evidence-Based Findings**
-
-Source matches and external references must be supported by actual evidence.
-
-**Privacy**
-
-User-submitted content should be protected using appropriate security, access-control, and retention practices.
-
-**Uncertainty Awareness**
-
-AI-generated content detection is not infallible. Results must not be interpreted as definitive proof.
-
----
-
-## 🤝 Contributing
-
-VerifyFeed is an academic project under development.
-
-Suggestions, issue reports, and improvements are welcome through the repository's available collaboration channels.
-
-Contribution guidelines will be added as the project matures.
-
----
-
-## 📜 License
-
-A license has not yet been selected.
-
-Until a license is added, this README does not grant permission to reuse, modify, or redistribute the source code.
-
----
+A license has not been chosen yet. Until one is added, no permission is granted to reuse, modify or redistribute this code.
 
 <div align="center">
 
-### Building a more trustworthy digital experience.
-
-**VerifyFeed**
-
-*Verify what you see. Trust what you share.*
-
-Made with 💙 for a more informed internet.
+**VerifyFeed** · *Verify what you see. Trust what you share.*
 
 </div>
