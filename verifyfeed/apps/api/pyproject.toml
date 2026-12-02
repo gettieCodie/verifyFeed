@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verifyfeed-api"
+version = "0.1.0"
+description = "VerifyFeed FastAPI backend"
+requires-python = ">=3.12"
+dependencies = [
+  "verifyfeed-analysis",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2",
+  "python-multipart>=0.0.18",
+  "celery[redis]>=5.4",
+  "boto3>=1.35",
+  "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.setuptools.packages.find]
+include = ["verifyfeed_api*"]

@@ -1,0 +1,19 @@
+# Workspace-level tool configuration for the Python packages
+# (apps/api and services/analysis each have their own pyproject for packaging).
+
+[tool.ruff]
+line-length = 140
+target-version = "py312"
+extend-exclude = [".venv", "node_modules", "infrastructure/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "RUF"]
+# E501: the formatter owns line length; long user-facing strings are allowed.
+ignore = ["S101", "S311", "RUF001", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S105", "S106", "S107", "S108"]
+
+[tool.pytest.ini_options]
+testpaths = ["services/analysis/tests", "apps/api/tests"]
+addopts = "-q"

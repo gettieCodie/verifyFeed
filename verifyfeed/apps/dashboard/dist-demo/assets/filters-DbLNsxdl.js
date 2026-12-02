@@ -1,0 +1,1 @@
+import{Nt as e}from"./index-WLf-iCj2.js";var t=e(e=>({status:`open`,mine:!1,setStatus:t=>e({status:t}),setMine:t=>e({mine:t})})),n=e(e=>({scope:`mine`,setScope:t=>e({scope:t})}));export{n,t};

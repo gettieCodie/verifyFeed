@@ -1,0 +1,108 @@
+# Full local stack. From the repository root:
+#   docker compose -f infrastructure/docker/docker-compose.yml --env-file .env up --build
+#
+# Services: PostgreSQL, Redis (Celery broker), MinIO (S3-compatible storage),
+# API, Celery worker, Celery beat (stalled-job recovery + retention purge),
+# and the reviewer dashboard.
+
+name: verifyfeed
+
+x-api-env: &api-env
+  APP_ENV: ${APP_ENV:-development}
+  ANALYSIS_MODE: ${ANALYSIS_MODE:-demo}
+  DATABASE_URL: postgresql+psycopg://verifyfeed:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/verifyfeed
+  QUEUE_BACKEND: celery
+  CELERY_BROKER_URL: redis://redis:6379/0
+  CELERY_RESULT_BACKEND: redis://redis:6379/1
+  STORAGE_BACKEND: s3
+  S3_ENDPOINT_URL: http://minio:9000
+  S3_BUCKET: verifyfeed-media
+  S3_ACCESS_KEY: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER}
+  S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+  SIGNING_SECRET: ${SIGNING_SECRET:?set SIGNING_SECRET}
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+  RETENTION_DAYS: ${RETENTION_DAYS:-30}
+  HF_IMAGE_MODEL_ID: ${HF_IMAGE_MODEL_ID:-}
+  HF_IMAGE_MODEL_REVISION: ${HF_IMAGE_MODEL_REVISION:-}
+  HF_IMAGE_SYNTHETIC_LABELS: ${HF_IMAGE_SYNTHETIC_LABELS:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: verifyfeed
+      POSTGRES_USER: verifyfeed
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U verifyfeed"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?set MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?set MINIO_ROOT_PASSWORD}
+    volumes: [miniodata:/data]
+    ports: ["9001:9001"]
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 10
+
+  minio-init:
+    image: minio/mc:latest
+    depends_on: { minio: { condition: service_healthy } }
+    entrypoint: >
+      sh -c "mc alias set local http://minio:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD &&
+             mc mb --ignore-existing local/verifyfeed-media &&
+             mc anonymous set none local/verifyfeed-media"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+
+  api:
+    build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile }
+    environment: *api-env
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      minio-init: { condition: service_completed_successfully }
+    ports: ["8000:8000"]
+
+  worker:
+    build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile }
+    command: celery -A verifyfeed_api.celery_app worker --loglevel=info --concurrency=2
+    environment: *api-env
+    depends_on:
+      api: { condition: service_started }
+
+  beat:
+    build: { context: ../.., dockerfile: infrastructure/docker/api.Dockerfile }
+    command: celery -A verifyfeed_api.celery_app beat --loglevel=info
+    environment: *api-env
+    depends_on:
+      redis: { condition: service_healthy }
+
+  dashboard:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/dashboard.Dockerfile
+      args:
+        VITE_API_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8000}
+    ports: ["8080:80"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
+  miniodata:

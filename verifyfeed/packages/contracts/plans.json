@@ -1,0 +1,82 @@
+{
+  "$comment": "Subscription plans shared by the API (enforcement), the demo engine (mirrored enforcement) and every UI (display). Prices are ILLUSTRATIVE and configurable here. Billing is a demonstration: no payment is ever collected or processed.",
+  "version": 1,
+  "currency": "PHP",
+  "currencySymbol": "₱",
+  "annualDiscountLabel": "Save 17%",
+  "defaultPlan": "free",
+  "plans": [
+    {
+      "id": "free",
+      "name": "Free",
+      "tagline": "For checking the occasional post.",
+      "price": {
+        "month": 0,
+        "year": 0
+      },
+      "contactSales": false,
+      "highlight": false,
+      "entitlements": {
+        "scansPerMonth": 15,
+        "historyDays": 30,
+        "detailedReport": false,
+        "export": false,
+        "seats": 1
+      },
+      "features": [
+        "15 scans per month",
+        "Scan results with summary, sources and evidence",
+        "Request human fact-checks",
+        "Scan history (30 days)"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "tagline": "For people who verify every day.",
+      "price": {
+        "month": 199,
+        "year": 1990
+      },
+      "contactSales": false,
+      "highlight": true,
+      "entitlements": {
+        "scansPerMonth": 500,
+        "historyDays": 365,
+        "detailedReport": true,
+        "export": true,
+        "seats": 1
+      },
+      "features": [
+        "500 scans per month",
+        "Detailed reports with detector provenance",
+        "Export reports as JSON",
+        "Scan history (1 year)"
+      ]
+    },
+    {
+      "id": "team",
+      "name": "Team",
+      "tagline": "For newsrooms and fact-checking desks.",
+      "price": {
+        "month": null,
+        "year": null
+      },
+      "contactSales": true,
+      "highlight": false,
+      "entitlements": {
+        "scansPerMonth": 5000,
+        "historyDays": 730,
+        "detailedReport": true,
+        "export": true,
+        "seats": 10
+      },
+      "features": [
+        "Everything in Pro",
+        "Custom scan allowance",
+        "Scan history (2 years)",
+        "Onboarding and dedicated support"
+      ]
+    }
+  ]
+}

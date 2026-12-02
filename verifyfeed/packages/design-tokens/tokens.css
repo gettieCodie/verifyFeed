@@ -1,0 +1,250 @@
+/*
+ * VerifyFeed design tokens (Tailwind CSS v4).
+ * Import AFTER `@import "tailwindcss";` in each app stylesheet.
+ *
+ * Visual direction: minimal, premium, geometric. White surfaces, deep navy
+ * type, a five-step blue accent scale (electric cyan → midnight). The geometric
+ * motifs (cubes, nodes, fine lines) are decorative only.
+ *
+ * Assessment tones never rely on colour alone (always icon + text label).
+ * "Simulated" is a dark cyan, distinct from both the green "clear" tone and the
+ * royal/deep brand blues, and is always shown with its label, flask icon or
+ * stripes, so it is never read as a brand accent.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.875rem;
+
+  /* Blue scale */
+  --electric: #33ccff;
+  --sky: #2699e6;
+  --royal: #1a66cc;
+  --deep: #0d33b3;
+  --midnight: #000099;
+
+  --background: #f8fbff;
+  --foreground: #0b1026;
+  --card: #ffffff;
+  --card-foreground: #0b1026;
+  --popover: #ffffff;
+  --popover-foreground: #0b1026;
+  --primary: var(--deep);
+  --primary-hover: var(--royal);
+  --primary-foreground: #ffffff;
+  --secondary: #f1f6fc;
+  --secondary-foreground: #13204a;
+  --muted: #edf2f9;
+  --muted-foreground: #52637a;
+  --accent: #eaf3fe;
+  --accent-foreground: var(--royal);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e5edf7;
+  --input: #d5e0ee;
+  --ring: var(--sky);
+  --grid-line: #eaf1fa;
+
+  /* Assessment tones: base (text/icon) and soft (surface) */
+  --signal: #d42a2a;
+  --signal-soft: #fef1f1;
+  --caution: #b45309;
+  --caution-soft: #fff8e6;
+  --clear: #047857;
+  --clear-soft: #ebfbf3;
+  --unknown: #475569;
+  --unknown-soft: #f1f4f8;
+  --simulated: #0e7490;
+  --simulated-soft: #ebfbfe;
+
+  --shadow-elevated: 0 1px 2px rgb(11 16 38 / 0.04), 0 14px 32px -14px rgb(13 51 179 / 0.2);
+  --shadow-soft: 0 1px 2px rgb(11 16 38 / 0.04), 0 4px 14px -6px rgb(13 51 179 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(11 16 38 / 0.05), 0 18px 36px -16px rgb(13 51 179 / 0.26);
+}
+
+.dark {
+  --background: #0a0f24;
+  --foreground: #eef0f8;
+  --card: #111733;
+  --card-foreground: #eef0f8;
+  --popover: #141a39;
+  --popover-foreground: #eef0f8;
+  --primary: #4ea8f0;
+  --primary-hover: #7cc4f7;
+  --primary-foreground: #0b1026;
+  --secondary: #1a2146;
+  --secondary-foreground: #e3e6f3;
+  --muted: #182042;
+  --muted-foreground: #97a3bb;
+  --accent: #10264f;
+  --accent-foreground: #cfe6ff;
+  --destructive: #f05252;
+  --destructive-foreground: #ffffff;
+  --border: #232b52;
+  --input: #2b3460;
+  --ring: #33ccff;
+  --grid-line: #18204a;
+
+  --signal: #f87171;
+  --signal-soft: #3a1520;
+  --caution: #fbbf24;
+  --caution-soft: #33240f;
+  --clear: #34d399;
+  --clear-soft: #0f2e27;
+  --unknown: #a5b1c6;
+  --unknown-soft: #1c2342;
+  --simulated: #22d3ee;
+  --simulated-soft: #0c2a36;
+
+  --shadow-elevated: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 36px -14px rgb(0 0 0 / 0.6);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.25), 0 6px 18px -8px rgb(0 0 0 / 0.5);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 18px 40px -16px rgb(0 0 0 / 0.65);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Geist Mono Variable", "JetBrains Mono", "Cascadia Code", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+  --radius-3xl: calc(var(--radius) + 10px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-navy: #0b1026;
+  --color-electric: #33ccff;
+  --color-sky: #2699e6;
+  --color-royal: #1a66cc;
+  --color-deep: #0d33b3;
+  --color-midnight: #000099;
+  --color-pale-blue: #eaf3fe;
+  --color-grid: var(--grid-line);
+
+  --color-signal: var(--signal);
+  --color-signal-soft: var(--signal-soft);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-clear: var(--clear);
+  --color-clear-soft: var(--clear-soft);
+  --color-unknown: var(--unknown);
+  --color-unknown-soft: var(--unknown-soft);
+  --color-simulated: var(--simulated);
+  --color-simulated-soft: var(--simulated-soft);
+
+  --shadow-elevated: var(--shadow-elevated);
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-float: vf-float 7s ease-in-out infinite;
+  --animate-float-slow: vf-float 11s ease-in-out infinite;
+  --animate-dash: vf-dash 3.2s linear infinite;
+
+  @keyframes vf-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes vf-dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 22%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility bg-simulated-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    color-mix(in oklab, var(--simulated-soft) 70%, transparent) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+/* Fine geometric grid for hero and empty surfaces (decorative). */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Restrained blue wash behind hero areas. */
+@utility bg-glow {
+  background-image:
+    radial-gradient(55% 50% at 75% 25%, rgb(38 153 230 / 0.09), transparent 70%),
+    radial-gradient(40% 40% at 10% 0%, color-mix(in oklab, var(--accent) 80%, transparent), transparent 70%);
+}
+
+/* Subtle glass surface. */
+@utility glass {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(1.2);
+  border-color: color-mix(in oklab, var(--border) 80%, white 20%);
+}
+
+/* Blue gradient for occasional emphasis text. */
+@utility text-gradient {
+  background: linear-gradient(100deg, #0d33b3 0%, #1a66cc 55%, #2699e6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

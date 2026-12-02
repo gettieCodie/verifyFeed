@@ -1,0 +1,21 @@
+{
+  "name": "@verifyfeed/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API contract: OpenAPI schema exported from FastAPI, generated TypeScript types, shared demo scenarios.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./openapi.json": "./openapi.json",
+    "./demo-scenarios.json": "./demo-scenarios.json",
+    "./plans.json": "./plans.json",
+    "./demo-media-credits.json": "./demo-media-credits.json"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o src/generated/schema.ts --default-non-nullable false",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

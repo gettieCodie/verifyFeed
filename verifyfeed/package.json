@@ -1,0 +1,45 @@
+{
+  "name": "verifyfeed",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "npm@11.16.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/extension",
+    "apps/dashboard",
+    "apps/web"
+  ],
+  "scripts": {
+    "contracts:openapi": "node scripts/py.mjs -m verifyfeed_api.cli export-openapi packages/contracts/openapi.json",
+    "contracts:generate": "npm run contracts:openapi && npm run generate -w @verifyfeed/contracts",
+    "dev:api": "node scripts/py.mjs -m uvicorn verifyfeed_api.main:app --reload --port 8000",
+    "dev:dashboard": "npm run dev -w @verifyfeed/dashboard",
+    "dev:extension": "npm run dev -w @verifyfeed/extension",
+    "demo": "node scripts/demo.mjs",
+    "db:migrate": "node scripts/py.mjs -m alembic -c infrastructure/migrations/alembic.ini upgrade head",
+    "db:seed-demo": "node scripts/py.mjs -m verifyfeed_api.cli seed-demo",
+    "build": "npm run build --workspaces --if-present",
+    "build:extension": "npm run build -w @verifyfeed/extension",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint . && node scripts/py.mjs -m ruff check . && node scripts/py.mjs -m ruff format --check .",
+    "test": "npm run test --workspaces --if-present && npm run test:py",
+    "test:py": "node scripts/py.mjs -m pytest",
+    "test:e2e": "playwright test",
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "dev:web": "npm run dev -w @verifyfeed/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

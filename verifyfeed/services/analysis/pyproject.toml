@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "verifyfeed-analysis"
+version = "0.1.0"
+description = "VerifyFeed detector interfaces, detectors and evaluation tooling"
+requires-python = ">=3.12"
+dependencies = [
+  "numpy>=2.1",
+  "pillow>=11",
+  "opencv-python-headless>=4.10",
+]
+
+[project.optional-dependencies]
+# Audio feature extraction (descriptive, not a classifier).
+audio = ["librosa>=0.11", "soundfile>=0.12"]
+# Pretrained model inference. Large download; only needed when a model is
+# configured AND has an evaluation record (see verifyfeed_analysis/evaluation).
+ml = ["torch>=2.5", "transformers>=4.46"]
+
+[tool.setuptools.packages.find]
+include = ["verifyfeed_analysis*"]
+
+[tool.setuptools.package-data]
+verifyfeed_analysis = ["evaluation/*.json"]

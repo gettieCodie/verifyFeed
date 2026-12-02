@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@verifyfeed/design-tokens/tokens.css";
+@source "../../../packages/ui/src";
+@source "../components";
+
+html {
+  scroll-behavior: smooth;
+}

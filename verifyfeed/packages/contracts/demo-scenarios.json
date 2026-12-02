@@ -1,0 +1,111 @@
+{
+  "$comment": "Deterministic demo scenarios shared by the TypeScript demo engine (packages/sdk) and the Python demo detector (services/analysis). Everything produced from this file is SIMULATED and must be labelled as such in every UI.",
+  "version": 1,
+  "selection": {
+    "algorithm": "fnv1a32",
+    "description": "If the normalized input contains any scenario 'match' token, that scenario is used. Otherwise index = fnv1a32(normalizedInput) mod len(fallbackOrder)."
+  },
+  "fallbackOrder": [
+    "edited-crowd-photo",
+    "authentic-news-photo",
+    "synthetic-portrait",
+    "recycled-disaster-image",
+    "cloned-voice-clip",
+    "misattributed-quote"
+  ],
+  "scenarios": [
+    {
+      "id": "synthetic-portrait",
+      "title": "Portrait with synthetic-generation signals",
+      "match": ["vf-demo-portrait", "demo-portrait"],
+      "assessment": "signals_detected",
+      "score": 0.86,
+      "summary": "Simulated detectors flagged texture and lighting inconsistencies typical of image-generation models.",
+      "uncertainty": "Simulated result. A high score is not proof of generation; heavy compression or beauty filters can produce similar patterns.",
+      "suggestFactCheck": true,
+      "evidence": [
+        { "kind": "classifier", "label": "Synthetic-image classifier", "detail": "Simulated classifier output for a generated-face pattern.", "score": 0.91 },
+        { "kind": "artifact", "label": "Irregular specular highlights", "detail": "Catchlights in the two eyes disagree in shape and position.", "score": 0.74 },
+        { "kind": "provenance", "label": "No camera metadata", "detail": "No EXIF capture data was present in the simulated file.", "score": null }
+      ]
+    },
+    {
+      "id": "edited-crowd-photo",
+      "title": "Crowd photo with localized edits",
+      "match": ["vf-demo-crowd", "demo-crowd"],
+      "assessment": "signals_detected",
+      "score": 0.71,
+      "summary": "Simulated analysis found a region whose compression history differs from the rest of the image.",
+      "uncertainty": "Simulated result. Re-saving, cropping and platform recompression can create similar inconsistencies.",
+      "suggestFactCheck": true,
+      "evidence": [
+        { "kind": "artifact", "label": "Compression-level mismatch", "detail": "The upper-left region shows a different error level than its surroundings.", "score": 0.77 },
+        { "kind": "classifier", "label": "Splice-localization model", "detail": "Simulated mask covers roughly 6% of the frame.", "score": 0.66 },
+        { "kind": "provenance", "label": "Editing software tag", "detail": "Simulated metadata names a desktop photo editor.", "score": null }
+      ]
+    },
+    {
+      "id": "authentic-news-photo",
+      "title": "News photo with consistent capture data",
+      "match": ["vf-demo-harbor", "demo-harbor"],
+      "assessment": "no_signals_found",
+      "score": 0.08,
+      "summary": "Simulated detectors found no manipulation signals and the capture metadata is internally consistent.",
+      "uncertainty": "Simulated result. Not finding signals does not establish authenticity or the accuracy of the accompanying caption.",
+      "suggestFactCheck": false,
+      "evidence": [
+        { "kind": "provenance", "label": "Consistent capture metadata", "detail": "Simulated camera model, lens and timestamp agree with each other.", "score": null },
+        { "kind": "classifier", "label": "Synthetic-image classifier", "detail": "Simulated classifier output below the review threshold.", "score": 0.06 }
+      ]
+    },
+    {
+      "id": "recycled-disaster-image",
+      "title": "Older image reshared as current event",
+      "match": ["vf-demo-flood", "demo-flood"],
+      "assessment": "inconclusive",
+      "score": 0.42,
+      "summary": "No pixel-level manipulation was simulated, but the caption's claimed date needs human verification.",
+      "uncertainty": "Simulated result. Context problems such as a wrong date or place cannot be settled by pixel analysis; a reviewer must check sources.",
+      "suggestFactCheck": true,
+      "evidence": [
+        { "kind": "classifier", "label": "Synthetic-image classifier", "detail": "Simulated classifier output in the uncertain band.", "score": 0.31 },
+        { "kind": "context", "label": "Caption claims a recent date", "detail": "The post text asserts the photo was taken today. Simulated: no source lookup was performed.", "score": null }
+      ]
+    },
+    {
+      "id": "cloned-voice-clip",
+      "title": "Audio clip with voice-cloning signals",
+      "match": ["vf-demo-voice", "demo-voice", ".wav", ".mp3"],
+      "assessment": "signals_detected",
+      "score": 0.79,
+      "summary": "Simulated audio analysis flagged unnaturally uniform breathing and spectral smoothing.",
+      "uncertainty": "Simulated result. Noise suppression and studio processing can mimic these features.",
+      "suggestFactCheck": true,
+      "evidence": [
+        { "kind": "classifier", "label": "Synthetic-speech classifier", "detail": "Simulated output for a cloned-voice pattern.", "score": 0.82 },
+        { "kind": "artifact", "label": "Spectral smoothing above 6 kHz", "detail": "High-frequency band is unusually uniform across phonemes.", "score": 0.68 }
+      ]
+    },
+    {
+      "id": "misattributed-quote",
+      "title": "Quote attributed without a traceable source",
+      "match": ["vf-demo-quote", "demo-quote"],
+      "assessment": "inconclusive",
+      "score": null,
+      "summary": "The text makes an attributable claim. Simulated mode performs no source retrieval, so this needs a human fact-check.",
+      "uncertainty": "Simulated result. No search or citation lookup was performed.",
+      "suggestFactCheck": true,
+      "evidence": [
+        { "kind": "context", "label": "Attributable claim detected", "detail": "The text quotes a named public figure.", "score": null },
+        { "kind": "context", "label": "No source checked", "detail": "Source retrieval is not part of demo mode.", "score": null }
+      ]
+    }
+  ],
+  "testVectors": [
+    { "input": "https://example.org/vf-demo-portrait.svg", "expected": "synthetic-portrait" },
+    { "input": "this post mentions demo-quote somewhere", "expected": "misattributed-quote" },
+    { "input": "  HELLO world ", "expected": "recycled-disaster-image", "fnv1a32": "d58b3fa7" },
+    { "input": "", "expected": "authentic-news-photo", "fnv1a32": "811c9dc5" },
+    { "input": "https://news.example.com/article/42", "expected": "cloned-voice-clip", "fnv1a32": "18a67026" }
+  ]
+}

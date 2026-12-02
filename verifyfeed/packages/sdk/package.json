@@ -1,0 +1,21 @@
+{
+  "name": "@verifyfeed/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Typed VerifyFeed client: HTTP (connected mode) and deterministic offline demo engine behind one interface.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@verifyfeed/contracts": "*",
+    "openapi-fetch": "^0.17.0"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}

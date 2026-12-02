@@ -1,0 +1,33 @@
+{
+  "name": "@verifyfeed/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "VerifyFeed public website (landing, pricing, install). Next.js static export.",
+  "scripts": {
+    "predev": "node scripts/copy-demo-media.mjs",
+    "dev": "next dev --port 3000",
+    "prebuild": "node scripts/copy-demo-media.mjs",
+    "build": "next build",
+    "start": "node ../../scripts/serve-static.mjs out 3000",
+    "typecheck": "node scripts/copy-demo-media.mjs && tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@verifyfeed/contracts": "*",
+    "@verifyfeed/design-tokens": "*",
+    "@verifyfeed/ui": "*",
+    "lucide-react": "^1.85.0",
+    "motion": "^14.14.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
